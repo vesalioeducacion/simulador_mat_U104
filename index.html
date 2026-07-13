@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATEMÁTICA - PreMédico (Inecuaciones e Intervalos - UCCuyo)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f7f9f6;
+        }
+        .math-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Paleta Verde Oliva (U UCCuyo - U1-01) */
+        .text-accent { color: #436600; }
+        .bg-accent { background-color: #436600; }
+        .bg-accent-hover:hover { background-color: #324d00; }
+        .bg-accent-light { background-color: #f1f6eb; }
+        .border-accent { border-color: #436600; }
+        
+        .focus-accent:focus {
+            border-color: #436600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 102, 0, 0.2);
+        }
+        
+        /* Personalizar barra de scroll */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Cabecera Institucional UCCuyo -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    M
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800 tracking-wide uppercase">MATEMÁTICA</h1>
+                    <p class="text-xs text-gray-500 font-semibold">PreMédico (Facultad de Cs. Médicas - UCCuyo)</p>
+                </div>
+            </div>
+            <!-- Botón Tutorial -->
+            <button onclick="toggleGuide()" class="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg shadow-sm hover:opacity-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Guía de Uso
+            </button>
+        </div>
+    </header>
+
+    <!-- Modal de Tutorial / Guía de Uso -->
+    <div id="guide-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 flex flex-col gap-4 relative animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="toggleGuide()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition p-1.5 rounded-lg hover:bg-slate-100">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <span class="text-accent text-lg">💡</span> Guía del Simulador de Inecuaciones
+            </h3>
+            <div class="space-y-3.5 text-xs text-slate-600 leading-relaxed overflow-y-auto max-h-[380px] pr-2 custom-scroll">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">Módulo 1: Selección de Casos Clínicos</strong>
+                    Usa el menú desplegable para cargar uno de los <strong>20 escenarios clínicos reales</strong> (pH fisiológico, rangos de fiebre, umbrales de glucemia, IMC normal, ventanas terapéuticas de fármacos, etc.). El simulador cargará la inecuación matemática correspondiente al instante.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">Módulo 2: Entrada Manual y Auxiliares</strong>
+                    Puedes editar la inecuación directamente en la caja de texto. Usa los botones matemáticos para insertar los operadores correctos ($\le, \ge, <, >, |x|$). El motor algebraico admite inecuaciones lineales del tipo $ax + b > c$ y expresiones de valor absoluto como $|ax + b| \le c$.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">Módulo 3: Recta Numérica Interactiva (Canvas)</strong>
+                    El simulador adapta la escala de la recta de forma inteligente al tamaño de los datos clínicos. La recta sombreará la solución en color verde y usará **paréntesis `()`** para intervalos abiertos y **corchetes `[]`** para intervalos cerrados.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">Módulo 4: Interacción Bidireccional y Desglose de Ramas</strong>
+                    <strong>¡Arrastra los extremos del intervalo directamente sobre la recta del Canvas!</strong> La inecuación y el paso a paso se re-calcularán solos. Además, en inecuaciones de valor absoluto, se mostrarán <strong>tres rectas paralelas</strong>: las dos inecuaciones componentes (Rama 1 y Rama 2) y la solución unificada arriba.
+                </div>
+            </div>
+            <div class="mt-2">
+                <button onclick="toggleGuide()" class="w-full bg-accent text-white font-semibold py-2.5 rounded-lg text-xs hover:opacity-90 transition">¡Comenzar Actividad!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
+        
+        <!-- Columna Izquierda (Controles e Ingreso - 5/12 de ancho) -->
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+            <div class="border-b border-slate-100 pb-2">
+                <h2 class="text-base font-bold text-slate-800">Resolución de Intervalos</h2>
+                <p class="text-[11px] text-slate-500 font-medium">Estudio de rangos, inecuaciones lineales y valores absolutos</p>
+            </div>
+
+            <!-- Seleccionar Caso Clínico -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Seleccionar Aplicación Biomédica</label>
+                <select id="clinical-preset" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold focus-accent text-slate-700" onchange="loadPreset()">
+                    <option value="temperatura">1. Rango de Fiebre e Hipotermia (Abs)</option>
+                    <option value="glucosa">2. Diagnóstico de Diabetes (Lineal)</option>
+                    <option value="presion">3. Presión Arterial Sistólica Óptima (Abs)</option>
+                    <option value="imc">4. Rango de IMC Saludable (Abs)</option>
+                    <option value="digoxina">5. Concentración de Digoxina Segura (Lineal)</option>
+                    <option value="hipoxia">6. Saturación de Oxígeno en Hipoxia (Lineal)</option>
+                    <option value="ph">7. pH Compatible con la Vida (Abs)</option>
+                    <option value="leucocitos">8. Anomalía de Glóbulos Blancos (Abs)</option>
+                    <option value="pulso">9. Ritmo Cardíaco Fisiológico (Abs)</option>
+                    <option value="colesterol">10. Colesterol LDL Deseable (Lineal)</option>
+                    <option value="calcio">11. Homeostasis de Calcio Sérico (Abs)</option>
+                    <option value="hipoxemia">12. Presión de O₂ en Sangre Crítica (Lineal)</option>
+                    <option value="respiracion">13. Frecuencia Respiratoria Normal (Abs)</option>
+                    <option value="insulina">14. Almacenamiento de Insulina (Abs)</option>
+                    <option value="potasio">15. Potasio Sérico Fisiológico (Abs)</option>
+                    <option value="plaquetas">16. Trombocitopenia Crítica (Lineal)</option>
+                    <option value="anemia">17. Diagnóstico de Anemia (Lineal)</option>
+                    <option value="ocular">18. Presión Intraocular Saludable (Abs)</option>
+                    <option value="fetal">19. Frecuencia Cardíaca Fetal (Abs)</option>
+                    <option value="urico">20. Ácido Úrico Límite (Lineal)</option>
+                </select>
+            </div>
+
+            <!-- Contexto Médico del caso cargado -->
+            <div class="bg-accent-light border border-accent/20 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+                <strong id="case-title" class="text-accent block font-bold mb-1">Rango de Fiebre e Hipotermia</strong>
+                <p id="case-desc">Representa las temperaturas de riesgo para la vida del paciente (fiebre alta $\ge 38.5$°C o hipotermia severa $\le 35.5$°C).</p>
+            </div>
+
+            <!-- Entrada Manual de Ecuaciones -->
+            <div class="flex flex-col gap-2 border-t border-slate-100 pt-4">
+                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Desigualdad / Inecuación Algebraica</label>
+                <div class="relative">
+                    <input type="text" id="ineq-input" value="|x - 37| >= 1.5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold focus-accent tracking-wide text-slate-800" onkeydown="if(event.key==='Enter') solveInequality()">
+                </div>
+                
+                <!-- Botones de ayuda a símbolos -->
+                <div class="grid grid-cols-5 gap-1.5 mt-1">
+                    <button onclick="insertSymbol('<')" class="bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 text-xs font-bold text-slate-700 transition">&lt;</button>
+                    <button onclick="insertSymbol('>')" class="bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 text-xs font-bold text-slate-700 transition">&gt;</button>
+                    <button onclick="insertSymbol('<=')" class="bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 text-xs font-bold text-slate-700 transition">&le;</button>
+                    <button onclick="insertSymbol('>=')" class="bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 text-xs font-bold text-slate-700 transition">&ge;</button>
+                    <button onclick="insertAbsolute()" class="bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 text-xs font-bold text-slate-700 transition">|x|</button>
+                </div>
+            </div>
+
+            <button onclick="solveInequality()" class="w-full bg-accent text-white py-3 rounded-xl text-xs font-bold hover:opacity-90 shadow-md transition mt-2">
+                Resolver e Ilustrar
+            </button>
+
+            <!-- Comprobador de Puntos de Prueba -->
+            <div class="border-t border-slate-100 pt-4 flex flex-col gap-3">
+                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Comprobador de Puntos de Prueba</label>
+                <div class="flex gap-2">
+                    <input type="number" id="test-point-input" step="any" placeholder="Ej: 36" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus-accent text-center" onkeydown="if(event.key==='Enter') evaluateTestPoint()">
+                    <button onclick="evaluateTestPoint()" class="bg-accent text-white px-4 py-2 rounded-xl text-xs font-bold hover:opacity-90 transition shadow-xs">Evaluar</button>
+                </div>
+                <div id="test-point-result-box" class="hidden p-3 rounded-xl border text-[11px] leading-relaxed">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Columna Derecha (Gráfica y Paso a Paso - 7/12 de ancho) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Representación Gráfica (Canvas) -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">Representación en la Recta Real</h3>
+                
+                <div class="relative bg-white rounded-xl border border-slate-150 overflow-hidden">
+                    <canvas id="recta-canvas" class="w-full h-[200px] block"></canvas>
+                </div>
+
+                <!-- Resumen de Datos Clave -->
+                <div class="grid grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex flex-col justify-between min-h-[70px]">
+                        <span class="text-slate-400 font-bold text-[8px] uppercase tracking-wider">Intervalo Solución</span>
+                        <div id="res-interval" class="text-xs font-bold text-slate-800 mt-1">$(-\infty, 35.5] \cup [38.5, +\infty)$</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex flex-col justify-between min-h-[70px]">
+                        <span class="text-slate-400 font-bold text-[8px] uppercase tracking-wider">Tipo de Intervalo</span>
+                        <div id="res-type" class="text-xs font-bold text-slate-800 mt-1">Infinito (Unión)</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex flex-col justify-between min-h-[70px]">
+                        <span class="text-slate-400 font-bold text-[8px] uppercase tracking-wider">Notación de Conjunto</span>
+                        <div id="res-set" class="text-[10px] font-bold text-accent mt-1">$\{x \in \mathbb{R} \mid x \leq 35.5 \lor x \geq 38.5\}$</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resolución Detallada Paso a Paso -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">Resolución Algebraica Detallada</h3>
+                
+                <div id="solve-steps" class="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scroll text-xs text-slate-600 leading-relaxed">
+                    <!-- Dinámico -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-white border-t border-gray-200 mt-6">
+        <div class="max-w-6xl mx-auto px-4 py-3 text-center text-xs text-gray-500 font-semibold tracking-wide">
+            Desarrollado por vesalio - Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- Lógica de Simulación -->
+    <script>
+        function toggleGuide() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Casos Clínicos Definidos
+        const presets = {
+            temperatura: {
+                title: "1. Rango de Fiebre e Hipotermia",
+                desc: "Representa las temperaturas de riesgo para la vida del paciente (fiebre alta $\\ge 38.5$°C o hipotermia severa $\\le 35.5$°C). Fisiológicamente: $|T - 37| \\ge 1.5$",
+                ineq: "|x - 37| >= 1.5"
+            },
+            glucosa: {
+                title: "2. Diagnóstico de Diabetes Mellitus",
+                desc: "Nivel de glucosa en sangre en ayunas indicativo de sospecha clínica o confirmación de diabetes mellitus. Inecuación: $x \\ge 126$ mg/dL.",
+                ineq: "x >= 126"
+            },
+            presion: {
+                title: "3. Presión Arterial Sistólica Normal",
+                desc: "Mide el rango ideal de presión sistólica en reposo de un adulto sano, el cual debe mantenerse con una diferencia máxima de 10 unidades respecto a 120 mmHg: $|P - 120| < 10$.",
+                ineq: "|x - 120| < 10"
+            },
+            imc: {
+                title: "4. Rango de Peso Saludable (IMC)",
+                desc: "El índice de masa corporal saludable oscila entre 18.5 y 25. Representado algebraicamente por la desviación absoluta respecto a su centro: $|IMC - 21.75| < 3.25$.",
+                ineq: "|x - 21.75| < 3.25"
+            },
+            digoxina: {
+                title: "5. Concentración de Digoxina Segura",
+                desc: "La digoxina es un fármaco cardiotónico con estrecho margen de seguridad. Niveles superiores a 2.0 ng/mL Cardiacos producen toxicidad severa. Rango seguro: $x \\le 2.0$.",
+                ineq: "x <= 2.0"
+            },
+            hipoxia: {
+                title: "6. Saturación de Oxígeno en Hipoxia",
+                desc: "La saturación de oxígeno ($SpO_2$) por debajo del 95% indica hipoxia (falta de oxígeno en tejidos) y requiere asistencia respiratoria urgente. Inecuación: $x < 95$.",
+                ineq: "x < 95"
+            },
+            ph: {
+                title: "7. pH compatible con la Vida",
+                desc: "El pH de la sangre humana debe estar estrictamente regulado en el intervalo $[7.35, 7.45]$ por la homeostasis corporal. Desviación absoluta tolerable: $|pH - 7.40| \\le 0.05$.",
+                ineq: "|x - 7.4| <= 0.05"
+            },
+            leucocitos: {
+                title: "8. Anomalía de Glóbulos Blancos",
+                desc: "Indica cuando el conteo de leucocitos está fuera del rango normal (leucopenia $<4000$ o leucocitosis $>11000$ por $\\mu$L), centrado en 7500: $|Leucocitos - 7500| > 3500$.",
+                ineq: "|x - 7500| > 3500"
+            },
+            pulso: {
+                title: "9. Frecuencia Cardíaca Fisiológica Normal",
+                desc: "La frecuencia cardíaca en reposo ideal debe estar entre 60 y 100 latidos por minuto. Valores fuera de este rango indican bradicardia o taquicardia: $|HR - 80| \\le 20$.",
+                ineq: "|x - 80| <= 20"
+            },
+            colesterol: {
+                title: "10. Colesterol LDL Deseable",
+                desc: "En medicina preventiva, el colesterol de baja densidad (malo) debe mantenerse por debajo de 100 mg/dL para evitar ateroesclerosis. Inecuación de control: $x < 100$.",
+                ineq: "x < 100"
+            },
+            calcio: {
+                title: "11. Homeostasis de Calcio Sérico",
+                desc: "La concentración normal de calcio iónico en sangre se sitúa entre 8.5 y 10.5 mg/dL. Mantenerlo evita arritmias y problemas neuromusculares: $|Ca - 9.5| \\le 1.0$.",
+                ineq: "|x - 9.5| <= 1.0"
+            },
+            hipoxemia: {
+                title: "12. Presión de O₂ en Sangre Crítica (Hipoxemia)",
+                desc: "Presión parcial de oxígeno en sangre arterial ($PaO_2$) menor a 60 mmHg. Indica insuficiencia respiratoria severa e hipoxemia crítica. Inecuación: $x < 60$.",
+                ineq: "x < 60"
+            },
+            respiracion: {
+                title: "13. Frecuencia Respiratoria Fisiológica",
+                desc: "La frecuencia respiratoria normal de un adulto sano en reposo es de 12 a 20 respiraciones por minuto. Menos indica bradipnea, más taquipnea: $|FR - 16| \\le 4$.",
+                ineq: "|x - 16| <= 4"
+            },
+            insulina: {
+                title: "14. Temperatura de Almacenamiento de Insulina",
+                desc: "La insulina vial abierta debe conservarse refrigerada a una temperatura segura entre 2°C y 8°C para evitar su desnaturalización: $|T - 5| \\le 3$.",
+                ineq: "|x - 5| <= 3"
+            },
+            potasio: {
+                title: "15. Potasio Sérico Fisiológico",
+                desc: "La concentración normal de potasio sérico se sitúa entre 3.5 y 5.0 mEq/L. Desequilibrios causan debilidad o paros cardíacos (hipopotasemia o hiperpotasemia): $|K - 4.25| \\le 0.75$.",
+                ineq: "|x - 4.25| <= 0.75"
+            },
+            plaquetas: {
+                title: "16. Trombocitopenia Crítica (Plaquetas)",
+                desc: "Un recuento plaquetario inferior a 150,000 por $\\mu$L representa trombocitopenia, lo que incrementa el riesgo de hemorragias espontáneas en el paciente. Inecuación: $x < 150000$.",
+                ineq: "x < 150000"
+            },
+            anemia: {
+                title: "17. Diagnóstico Clínico de Anemia",
+                desc: "La anemia en mujeres adultas se diagnostica con niveles de hemoglobina sérica inferiores a 12.0 g/dL en sangre: $x < 12.0$.",
+                ineq: "x < 12.0"
+            },
+            ocular: {
+                title: "18. Presión Intraocular Saludable",
+                desc: "La presión intraocular normal debe estar entre 12 y 22 mmHg. Valores elevados ejercen presión sobre el nervio óptico (sospecha de glaucoma): $|PIO - 17| \\le 5$.",
+                ineq: "|x - 17| <= 5"
+            },
+            fetal: {
+                title: "19. Frecuencia Cardíaca Fetal intraparto",
+                desc: "El ritmo cardíaco de un feto sano durante el parto debe oscilar entre 110 y 160 latidos por minuto. Valores fuera de este rango denotan sufrimiento fetal agudo: $|FHR - 135| \\le 25$.",
+                ineq: "|x - 135| <= 25"
+            },
+            urico: {
+                title: "20. Ácido Úrico Límite Saludable",
+                desc: "El límite superior fisiológico de ácido úrico en sangre es de 7.0 mg/dL. Superar este límite produce hiperuricemia y riesgo de padecer gota (artritis úrica): $x \\le 7.0$.",
+                ineq: "x <= 7.0"
+            }
+        };
+
+        function insertSymbol(sym) {
+            const input = document.getElementById('ineq-input');
+            input.value += sym;
+            input.focus();
+        }
+
+        function insertAbsolute() {
+            const input = document.getElementById('ineq-input');
+            input.value += "|x|";
+            input.focus();
+        }
+
+        function loadPreset() {
+            const key = document.getElementById('clinical-preset').value;
+            const data = presets[key];
+            document.getElementById('case-title').innerText = data.title;
+            document.getElementById('case-desc').innerHTML = data.desc;
+            document.getElementById('ineq-input').value = data.ineq;
+            solveInequality();
+        }
+
+        // ELEMENTOS DE RENDERIZADO (CANVAS)
+        const canvas = document.getElementById('recta-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        // VARIABLES GLOBALES PARA EL CONTROL DE EVALUACIONES E INTERACCIÓN BIDIRECCIONAL
+        let activeRangesGlobal = [];
+        let rangeBranch1Global = []; // Rama 1 de valor absoluto
+        let rangeBranch2Global = []; // Rama 2 de valor absoluto
+        
+        let isAbsoluteGlobal = false;
+        let aGlobal = 1;
+        let bGlobal = 0;
+        let operatorGlobal = ">=";
+        let rhsValGlobal = 0;
+
+        let currentMinAxis = -10;
+        let currentMaxAxis = 10;
+        let currentScaleX = 1;
+        let isDraggingPoint = null; // { rangeIndex, pointType: 'start'|'end', initialX }
+
+        let testPointVal = null;
+        let testPointResult = null;
+
+        // MOTOR DE RESOLUCIÓN DE INECUACIONES
+        function solveInequality(keepTestPoint = false) {
+            let ineqStr = document.getElementById('ineq-input').value.trim();
+            ineqStr = ineqStr.replace(/\s+/g, "");
+
+            // Resetear evaluador si no se especifica mantener
+            if (!keepTestPoint) {
+                testPointVal = null;
+                testPointResult = null;
+                document.getElementById('test-point-input').value = "";
+                document.getElementById('test-point-result-box').classList.add('hidden');
+            }
+
+            // Buscar operador de desigualdad
+            let operator = "";
+            const operators = [">=", "<=", ">", "<"];
+            for (let op of operators) {
+                if (ineqStr.includes(op)) {
+                    operator = op;
+                    break;
+                }
+            }
+
+            const stepsBox = document.getElementById('solve-steps');
+            stepsBox.innerHTML = "";
+
+            if (!operator) {
+                stepsBox.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-lg"><strong>Error:</strong> No se detectó un operador de desigualdad válido (&lt;, &gt;, &le;, &ge;).</div>`;
+                return;
+            }
+
+            const parts = ineqStr.split(operator);
+            const lhs = parts[0];
+            const rhsVal = parseFloat(parts[1]);
+
+            if (isNaN(rhsVal)) {
+                stepsBox.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-lg"><strong>Error:</strong> El miembro derecho debe ser un número válido.</div>`;
+                return;
+            }
+
+            let isAbsolute = false;
+            let innerExpression = lhs;
+
+            if (lhs.startsWith("|") && lhs.endsWith("|")) {
+                isAbsolute = true;
+                innerExpression = lhs.slice(1, -1);
+            }
+
+            // Analizar expresión interna ax + b
+            const parsed = parseExpression(innerExpression);
+            if (isNaN(parsed.a) || isNaN(parsed.b) || parsed.a === 0) {
+                stepsBox.innerHTML = `<div class="p-3 bg-rose-50 text-rose-800 rounded-lg"><strong>Error:</strong> Formato algebraico no soportado. Escribe una expresión lineal del tipo ax + b.</div>`;
+                return;
+            }
+
+            const a = parsed.a;
+            const b = parsed.b;
+
+            // Guardar en globales para evaluación de puntos e interacción de arrastre
+            isAbsoluteGlobal = isAbsolute;
+            aGlobal = a;
+            bGlobal = b;
+            operatorGlobal = operator;
+            rhsValGlobal = rhsVal;
+
+            let intervalHTML = "";
+            let intervalText = "";
+            let setNotation = "";
+            let intervalType = "";
+            let solutionRanges = []; // Solución unificada
+            let rangeBranch1 = [];  // Rama 1 individual
+            let rangeBranch2 = [];  // Rama 2 individual
+
+            // Planteamiento inicial
+            addStep("Ecuación dada", `$$ ${formatMathJaxExpression(isAbsolute, a, b, operator, rhsVal)} $$`);
+
+            if (isAbsolute) {
+                if (rhsVal < 0) {
+                    if (operator === "<" || operator === "<=") {
+                        intervalText = "Empty";
+                        intervalHTML = "$$\\emptyset$$";
+                        setNotation = "$$\\emptyset$$";
+                        intervalType = "Conjunto Vacío (Sin solución)";
+                        addStep("Propiedad de valor absoluto", "Un valor absoluto no puede ser menor a un número negativo. Por lo tanto, no hay solución.");
+                    } else {
+                        intervalText = "All";
+                        intervalHTML = "$$(-\\infty, +\\infty)$$";
+                        setNotation = "$$\\mathbb{R}$$";
+                        intervalType = "Recta Real Completa";
+                        addStep("Propiedad de valor absoluto", "Un valor absoluto siempre es mayor o igual a cero, por ende siempre es mayor que cualquier número negativo. Todo número real es solución.");
+                        solutionRanges.push({start: -Infinity, end: Infinity, typeStart: '(', typeEnd: ')'});
+                    }
+                } else {
+                    // Resolver absoluto
+                    if (operator === "<" || operator === "<=") {
+                        const leftVal = -rhsVal;
+                        const rightVal = rhsVal;
+                        const opSymbol = (operator === "<=") ? "\\leq" : "<";
+                        const drawOpStart = (operator === "<=") ? '[' : '(';
+                        const drawOpEnd = (operator === "<=") ? ']' : ')';
+
+                        addStep("Propiedad de Valor Absoluto", `$$|u| ${opSymbol} k \\iff -k ${opSymbol} u ${opSymbol} k$$`);
+                        addStep("Planteamiento del Intervalo Acotado", `$$-${rhsVal} ${opSymbol} ${formatLinear(a, b)} ${opSymbol} ${rhsVal}$$`);
+
+                        // Restar b
+                        const l1 = leftVal - b;
+                        const r1 = rightVal - b;
+                        addStep("Despeje de término constante", `Restamos ${b.toFixed(2)} en todos los miembros:<br>$$${l1.toFixed(2)} ${opSymbol} ${a.toFixed(2)}x ${opSymbol} ${r1.toFixed(2)}$$`);
+
+                        // Dividir por a
+                        let val1 = l1 / a;
+                        let val2 = r1 / a;
+                        if (a < 0) {
+                            addStep("Despeje de la variable x", `Dividimos por ${a.toFixed(2)} (número negativo: <strong>invertimos el sentido de las desigualdades</strong>):<br>$$${val1.toFixed(2)} ${opSymbol === '\\leq' ? '\\geq' : '>'} x ${opSymbol === '\\leq' ? '\\geq' : '>'} ${val2.toFixed(2)}$$`);
+                        } else {
+                            addStep("Despeje de la variable x", `Dividimos por ${a.toFixed(2)}:<br>$$${val1.toFixed(2)} ${opSymbol} x ${opSymbol} ${val2.toFixed(2)}$$`);
+                        }
+
+                        const startPoint = Math.min(val1, val2);
+                        const endPoint = Math.max(val1, val2);
+
+                        intervalText = `${drawOpStart}${startPoint.toFixed(2)}, ${endPoint.toFixed(2)}${drawOpEnd}`;
+                        intervalHTML = `$$${drawOpStart === '[' ? '[' : '('}${startPoint.toFixed(2)}, ${endPoint.toFixed(2)}${drawOpEnd === ']' ? ']' : ')'}$$`;
+                        setNotation = `$$\\{x \\in \\mathbb{R} \\mid ${startPoint.toFixed(2)} ${opSymbol} x ${opSymbol} ${endPoint.toFixed(2)}\\}$$`;
+                        intervalType = (operator === "<=") ? "Cerrado" : "Abierto";
+
+                        solutionRanges.push({start: startPoint, end: endPoint, typeStart: drawOpStart, typeEnd: drawOpEnd});
+
+                        // Configurar desglose de ramas para graficador:
+                        // Rama 1: ax + b >= -c => si a>0, x >= val1; si a<0, x <= val1
+                        if (a > 0) {
+                            rangeBranch1.push({start: val1, end: Infinity, typeStart: drawOpStart, typeEnd: ')'});
+                            rangeBranch2.push({start: -Infinity, end: val2, typeStart: '(', typeEnd: drawOpEnd});
+                        } else {
+                            rangeBranch1.push({start: -Infinity, end: val1, typeStart: '(', typeEnd: drawOpStart});
+                            rangeBranch2.push({start: val2, end: Infinity, typeStart: drawOpEnd, typeEnd: ')'});
+                        }
+
+                    } else {
+                        const leftVal = -rhsVal;
+                        const rightVal = rhsVal;
+                        const opSymbol1 = (operator === ">=") ? "\\leq" : "<";
+                        const opSymbol2 = (operator === ">=") ? "\\geq" : ">";
+                        const drawOpStart = (operator === ">=") ? ']' : ')';
+                        const drawOpEnd = (operator === ">=") ? '[' : '(';
+
+                        addStep("Propiedad de Valor Absoluto", `$$|u| ${opSymbol2} k \\iff u ${opSymbol1} -k \\lor u ${opSymbol2} k$$`);
+                        
+                        // Ecuación 1
+                        const step1 = `Resolvemos (1): $${formatLinear(a, b)} ${opSymbol1} ${leftVal}$`;
+                        const l1 = leftVal - b;
+                        let val1 = l1 / a;
+                        let finalOp1 = opSymbol1;
+                        if (a < 0) {
+                            finalOp1 = (operator === ">=") ? "\\geq" : ">";
+                        }
+                        const expl1 = `${step1}<br>Restamos ${b.toFixed(2)}: $${a.toFixed(2)}x ${opSymbol1} ${l1.toFixed(2)}$<br>Dividimos por ${a.toFixed(2)}: $x ${finalOp1} ${val1.toFixed(2)}$`;
+                        
+                        // Ecuación 2
+                        const step2 = `Resolvemos (2): $${formatLinear(a, b)} ${opSymbol2} ${rightVal}$`;
+                        const r1 = rightVal - b;
+                        let val2 = r1 / a;
+                        let finalOp2 = opSymbol2;
+                        if (a < 0) {
+                            finalOp2 = (operator === ">=") ? "\\leq" : "<";
+                        }
+                        const expl2 = `${step2}<br>Restamos ${b.toFixed(2)}: $${a.toFixed(2)}x ${opSymbol2} ${r1.toFixed(2)}$<br>Dividimos por ${a.toFixed(2)}: $x ${finalOp2} ${val2.toFixed(2)}$`;
+
+                        addStep("Resolución de las ramas", `${expl1}<br><br>${expl2}`);
+
+                        // Unión de conjuntos
+                        let range1, range2;
+                        if (a > 0) {
+                            range1 = {start: -Infinity, end: val1, typeStart: '(', typeEnd: drawOpStart};
+                            range2 = {start: val2, end: Infinity, typeStart: drawOpEnd, typeEnd: ')'};
+                            intervalHTML = `$$(-\\infty, ${val1.toFixed(2)}${drawOpStart} \\cup ${drawOpEnd}${val2.toFixed(2)}, +\\infty)$$`;
+                            intervalText = `(-inf, ${val1.toFixed(2)}${drawOpStart} U ${drawOpEnd}${val2.toFixed(2)}, +inf)`;
+                            setNotation = `$$\\{x \\in \\mathbb{R} \\mid x ${opSymbol1} ${val1.toFixed(2)} \\lor x ${opSymbol2} ${val2.toFixed(2)}\\}$$`;
+                        } else {
+                            range1 = {start: -Infinity, end: val2, typeStart: '(', typeEnd: drawOpStart};
+                            range2 = {start: val1, end: Infinity, typeStart: drawOpEnd, typeEnd: ')'};
+                            intervalHTML = `$$(-\\infty, ${val2.toFixed(2)}${drawOpStart} \\cup ${drawOpEnd}${val1.toFixed(2)}, +\\infty)$$`;
+                            intervalText = `(-inf, ${val2.toFixed(2)}${drawOpStart} U ${drawOpEnd}${val1.toFixed(2)}, +inf)`;
+                            setNotation = `$$\\{x \\in \\mathbb{R} \\mid x ${opSymbol1} ${val2.toFixed(2)} \\lor x ${opSymbol2} ${val1.toFixed(2)}\\}$$`;
+                        }
+
+                        intervalType = "Unión de Intervalos Infinitos";
+                        solutionRanges.push(range1, range2);
+                        
+                        // Desglose de ramas individuales
+                        rangeBranch1.push(range1);
+                        rangeBranch2.push(range2);
+                        
+                        addStep("Unión de soluciones", `Unimos las soluciones de ambas inecuaciones independientes.`);
+                    }
+                }
+            } else {
+                const opSymbol = formatOperatorTeX(operator);
+                addStep("Despeje del término independiente", `Restamos ${b.toFixed(2)} de ambos lados de la desigualdad:<br>$$${a.toFixed(2)}x ${opSymbol} ${rhsVal.toFixed(2)} - ${b.toFixed(2)} \\implies ${a.toFixed(2)}x ${opSymbol} ${(rhsVal - b).toFixed(2)}$$`);
+
+                const rawDiff = rhsVal - b;
+                const limitVal = rawDiff / a;
+
+                let finalOp = operator;
+                let drawBracket = (operator.includes("=")) ? ']' : ')';
+                let drawBracketStart = (operator.includes("=")) ? '[' : '(';
+
+                if (a < 0) {
+                    if (operator === "<") finalOp = ">";
+                    else if (operator === ">") finalOp = "<";
+                    else if (operator === "<=") finalOp = ">=";
+                    else if (operator === ">=") finalOp = "<=";
+
+                    addStep("Despeje de la variable x", `Dividimos por ${a.toFixed(2)} (al ser un valor negativo, <strong>se invierte el sentido de la desigualdad</strong>):<br>$$x ${formatOperatorTeX(finalOp)} ${limitVal.toFixed(2)}$$`);
+                } else {
+                    addStep("Despeje de la variable x", `Dividimos por ${a.toFixed(2)}:<br>$$x ${opSymbol} ${limitVal.toFixed(2)}$$`);
+                }
+
+                if (finalOp === "<" || finalOp === "<=") {
+                    intervalHTML = `$$(-\\infty, ${limitVal.toFixed(2)}${drawBracket === ']' ? ']' : ')'}$$`;
+                    intervalText = `(-inf, ${limitVal.toFixed(2)}${drawBracket === ']' ? ']' : ')'}`;
+                    setNotation = `$$\\{x \\in \\mathbb{R} \\mid x ${formatOperatorTeX(finalOp)} ${limitVal.toFixed(2)}\\}$$`;
+                    intervalType = "Semiabierto al Infinito (Izquierdo)";
+                    solutionRanges.push({start: -Infinity, end: limitVal, typeStart: '(', typeEnd: (finalOp === "<=") ? ']' : ')'});
+                } else {
+                    intervalHTML = `$$${drawBracketStart === '[' ? '[' : '('}${limitVal.toFixed(2)}, +\\infty)$$`;
+                    intervalText = `${drawBracketStart === '[' ? '[' : '('}${limitVal.toFixed(2)}, +inf)`;
+                    setNotation = `$$\\{x \\in \\mathbb{R} \\mid x ${formatOperatorTeX(finalOp)} ${limitVal.toFixed(2)}\\}$$`;
+                    intervalType = "Semiabierto al Infinito (Derecho)";
+                    solutionRanges.push({start: limitVal, end: Infinity, typeStart: (finalOp === ">=") ? '[' : '(', typeEnd: ')'});
+                }
+            }
+
+            // Escribir resultados
+            document.getElementById('res-interval').innerHTML = intervalHTML;
+            document.getElementById('res-type').innerText = intervalType;
+            document.getElementById('res-set').innerHTML = setNotation;
+
+            // Guardar solución global para representaciones gráficas e interacción
+            activeRangesGlobal = solutionRanges;
+            rangeBranch1Global = rangeBranch1;
+            rangeBranch2Global = rangeBranch2;
+
+            // Dibujar en recta
+            drawSolutionOnNumberLine(solutionRanges);
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // EVALUADOR DEL PUNTO DE PRUEBA
+        function evaluateTestPoint() {
+            const inputVal = parseFloat(document.getElementById('test-point-input').value);
+            const resultBox = document.getElementById('test-point-result-box');
+
+            if (isNaN(inputVal)) {
+                resultBox.classList.add('hidden');
+                testPointVal = null;
+                testPointResult = null;
+                drawSolutionOnNumberLine(activeRangesGlobal);
+                return;
+            }
+
+            testPointVal = inputVal;
+            
+            // Evaluar algebraicamente
+            let rawVal = aGlobal * testPointVal + bGlobal;
+            let evaluatedLhs = isAbsoluteGlobal ? Math.abs(rawVal) : rawVal;
+
+            let satisfies = false;
+            let opString = "";
+            
+            if (operatorGlobal === "<") {
+                satisfies = evaluatedLhs < rhsValGlobal;
+                opString = "<";
+            } else if (operatorGlobal === ">") {
+                satisfies = evaluatedLhs > rhsValGlobal;
+                opString = ">";
+            } else if (operatorGlobal === "<=") {
+                satisfies = evaluatedLhs <= rhsValGlobal;
+                opString = "\\le";
+            } else if (operatorGlobal === ">=") {
+                satisfies = evaluatedLhs >= rhsValGlobal;
+                opString = "\\ge";
+            }
+
+            testPointResult = satisfies;
+
+            // Formatear texto explicativo
+            const substitutedExp = isAbsoluteGlobal ? `|${aGlobal}(${testPointVal}) ${bGlobal >= 0 ? '+' : ''} ${bGlobal}|` : `${aGlobal}(${testPointVal}) ${bGlobal >= 0 ? '+' : ''} ${bGlobal}`;
+            const evalStep = isAbsoluteGlobal ? `|${rawVal.toFixed(2)}|` : `${rawVal.toFixed(2)}`;
+
+            resultBox.className = satisfies ? 
+                "p-3 rounded-xl border border-emerald-250 bg-emerald-50 text-slate-700 block text-xs" : 
+                "p-3 rounded-xl border border-rose-250 bg-rose-50 text-slate-700 block text-xs";
+
+            resultBox.innerHTML = `
+                <strong class="${satisfies ? 'text-emerald-700' : 'text-rose-700'} block font-bold mb-1">
+                    ${satisfies ? '✓ PUNTO COMPATIBLE (VERDADERO)' : '✗ PUNTO INCOMPATIBLE (FALSO)'}
+                </strong>
+                Evaluando $x = ${testPointVal}$:<br>
+                $$ ${substitutedExp} ${opString} ${rhsValGlobal} $$
+                $$ ${evalStep} ${opString} ${rhsValGlobal} \\implies ${evaluatedLhs.toFixed(2)} ${opString} ${rhsValGlobal} $$
+                El valor <strong>${satisfies ? 'satisface' : 'NO satisface'}</strong> la desigualdad. Por ende, $x = ${testPointVal}$ <strong>${satisfies ? 'pertenece' : 'no pertenece'}</strong> al conjunto solución.
+            `;
+
+            // Volver a dibujar de inmediato
+            drawSolutionOnNumberLine(activeRangesGlobal);
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function addStep(title, mathContent) {
+            const stepsBox = document.getElementById('solve-steps');
+            const stepDiv = document.createElement('div');
+            stepDiv.className = "p-3 bg-slate-50 border border-slate-100 rounded-xl space-y-1 shadow-2xs";
+            stepDiv.innerHTML = `<span class="font-bold text-slate-700 block text-[10px] uppercase tracking-wider">${title}</span><div class="text-slate-800 leading-relaxed">${mathContent}</div>`;
+            stepsBox.appendChild(stepDiv);
+        }
+
+        // ANALIZADOR ALGEBRAICO SIMPLE PARA ax + b
+        function parseExpression(str) {
+            str = str.replace(/\s+/g, "");
+            
+            let a = 0;
+            let b = 0;
+            
+            let matchX = str.match(/([+-]?\d*(?:\.\d+)?)?x/);
+            if (matchX) {
+                let aStr = matchX[1];
+                if (aStr === undefined || aStr === "" || aStr === "+") {
+                    a = 1;
+                } else if (aStr === "-") {
+                    a = -1;
+                } else {
+                    a = parseFloat(aStr);
+                }
+                
+                let bStr = str.replace(/([+-]?\d*(?:\.\d+)?)?x/, "");
+                if (bStr === "" || bStr === "+") {
+                    b = 0;
+                } else {
+                    b = parseFloat(bStr);
+                }
+            } else {
+                a = 0;
+                b = parseFloat(str);
+            }
+            return { a, b };
+        }
+
+        function formatMathJaxExpression(isAbs, a, b, op, c) {
+            const linearStr = formatLinear(a, b);
+            const opSymbol = formatOperatorTeX(op);
+            return isAbs ? `|${linearStr}| ${opSymbol} ${c}` : `${linearStr} ${opSymbol} ${c}`;
+        }
+
+        function formatLinear(a, b) {
+            let aPart = "";
+            if (a === 1) aPart = "x";
+            else if (a === -1) aPart = "-x";
+            else aPart = `${a}x`;
+
+            let bPart = "";
+            if (b > 0) bPart = ` + ${b}`;
+            else if (b < 0) bPart = ` - ${Math.abs(b)}`;
+            
+            return `${aPart}${bPart}`;
+        }
+
+        function formatOperatorTeX(op) {
+            if (op === "<=") return "\\leq";
+            if (op === ">=") return "\\geq";
+            return op;
+        }
+
+        // RENDERIZADO DEL GRÁFICO DEL CANVAS (RECTA NUMÉRICA DINÁMICA CON DESGLOSE)
+        function drawSolutionOnNumberLine(ranges) {
+            if (canvas.width === 0 || canvas.height === 0) return;
+
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Calcular la escala y el centro dinámicamente según la solución
+            let minVal = -10;
+            let maxVal = 10;
+            
+            let points = [];
+            for (let r of ranges) {
+                if (isFinite(r.start)) points.push(r.start);
+                if (isFinite(r.end)) points.push(r.end);
+            }
+
+            if (testPointVal !== null) {
+                points.push(testPointVal);
+            }
+
+            if (points.length === 1) {
+                const pt = points[0];
+                const span = (Math.abs(pt) < 2) ? 10 : Math.max(10, Math.abs(pt) * 0.4);
+                minVal = pt - span;
+                maxVal = pt + span;
+            } else if (points.length >= 2) {
+                const pMin = Math.min(...points);
+                const pMax = Math.max(...points);
+                const diff = pMax - pMin;
+                const center = (pMin + pMax) / 2;
+                const span = Math.max(8, diff * 1.5);
+                minVal = center - span / 2;
+                maxVal = center + span / 2;
+            }
+
+            const rangeVal = maxVal - minVal;
+            const labelMargin = 85; // Margen izquierdo para las etiquetas flotantes
+            const scaleX = (w - labelMargin - 40) / rangeVal;
+
+            // Guardar valores en variables globales para el mapeo de coordenadas del mouse
+            currentMinAxis = minVal;
+            currentMaxAxis = maxVal;
+            currentScaleX = scaleX;
+
+            function getPixelX(val) {
+                return labelMargin + (val - minVal) * scaleX;
+            }
+
+            // FUNCIÓN AUXILIAR PARA DIBUJAR UNA SOLA RECTA
+            function drawSingleNumberLine(yCenter, lineRanges, labelText, showNumbers = false) {
+                // Dibujar etiqueta en la izquierda
+                ctx.fillStyle = '#475569';
+                ctx.font = 'bold 9px Outfit, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(labelText, 10, yCenter);
+
+                // Eje Horizontal
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(labelMargin - 15, yCenter);
+                ctx.lineTo(w - 20, yCenter);
+                ctx.stroke();
+
+                // Flechas en los extremos del eje
+                ctx.fillStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.moveTo(labelMargin - 20, yCenter);
+                ctx.lineTo(labelMargin - 14, yCenter - 4);
+                ctx.lineTo(labelMargin - 14, yCenter + 4);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(w - 15, yCenter);
+                ctx.lineTo(w - 21, yCenter - 4);
+                ctx.lineTo(w - 21, yCenter + 4);
+                ctx.fill();
+
+                // Dibujar Ticks de Escala
+                let tickStep = 1;
+                if (rangeVal > 1000) tickStep = 1000;
+                else if (rangeVal > 500) tickStep = 500;
+                else if (rangeVal > 100) tickStep = 100;
+                else if (rangeVal > 50) tickStep = 10;
+                else if (rangeVal > 15) tickStep = 5;
+                else if (rangeVal > 5) tickStep = 1;
+                else if (rangeVal > 1) tickStep = 0.5;
+                else if (rangeVal > 0.1) tickStep = 0.05;
+                else tickStep = 0.01;
+
+                let startTick = Math.ceil(minVal / tickStep) * tickStep;
+                
+                for (let t = startTick; t <= maxVal; t += tickStep) {
+                    const px = getPixelX(t);
+                    if (px >= labelMargin && px <= w - 20) {
+                        ctx.strokeStyle = '#e2e8f0';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(px, yCenter - 4);
+                        ctx.lineTo(px, yCenter + 4);
+                        ctx.stroke();
+
+                        if (showNumbers) {
+                            ctx.fillStyle = '#64748b';
+                            ctx.font = '8px monospace';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'top';
+                            let tStr = Number(t.toFixed(4)).toString();
+                            ctx.fillText(tStr, px, yCenter + 8);
+                        }
+                    }
+                }
+
+                // Sombrear Intervalos
+                for (let r of lineRanges) {
+                    let startPx = getPixelX(r.start);
+                    let endPx = getPixelX(r.end);
+
+                    if (!isFinite(r.start)) startPx = labelMargin - 10;
+                    if (!isFinite(r.end)) endPx = w - 25;
+
+                    // Fondo de Solución
+                    ctx.fillStyle = 'rgba(67, 102, 0, 0.15)';
+                    ctx.fillRect(startPx, yCenter - 8, endPx - startPx, 16);
+
+                    // Línea central verde
+                    ctx.strokeStyle = '#436600';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(startPx, yCenter);
+                    ctx.lineTo(endPx, yCenter);
+                    ctx.stroke();
+
+                    // Flechas verdes en infinitos
+                    if (!isFinite(r.start)) {
+                        ctx.fillStyle = '#436600';
+                        ctx.beginPath();
+                        ctx.moveTo(labelMargin - 15, yCenter);
+                        ctx.lineTo(labelMargin - 9, yCenter - 5);
+                        ctx.lineTo(labelMargin - 9, yCenter + 5);
+                        ctx.fill();
+                    }
+                    if (!isFinite(r.end)) {
+                        ctx.fillStyle = '#436600';
+                        ctx.beginPath();
+                        ctx.moveTo(w - 20, yCenter);
+                        ctx.lineTo(w - 26, yCenter - 5);
+                        ctx.lineTo(w - 26, yCenter + 5);
+                        ctx.fill();
+                    }
+
+                    // Extremos Corchetes / Paréntesis
+                    if (isFinite(r.start)) {
+                        const px = getPixelX(r.start);
+                        ctx.strokeStyle = '#436600';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        if (r.typeStart === '[') {
+                            ctx.moveTo(px + 4, yCenter - 8);
+                            ctx.lineTo(px, yCenter - 8);
+                            ctx.lineTo(px, yCenter + 8);
+                            ctx.lineTo(px + 4, yCenter + 8);
+                        } else {
+                            ctx.arc(px + 4, cy, 8, 0.75 * Math.PI, 1.25 * Math.PI); // Ajustado para tamaño
+                            ctx.arc(px + 4, yCenter, 8, 0.75 * Math.PI, 1.25 * Math.PI);
+                        }
+                        ctx.stroke();
+
+                        if (showNumbers) {
+                            ctx.fillStyle = '#436600';
+                            ctx.font = 'bold 9px Outfit, sans-serif';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(Number(r.start.toFixed(2)).toString(), px, yCenter - 18);
+                        }
+                    }
+
+                    if (isFinite(r.end)) {
+                        const px = getPixelX(r.end);
+                        ctx.strokeStyle = '#436600';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        if (r.typeEnd === ']') {
+                            ctx.moveTo(px - 4, yCenter - 8);
+                            ctx.lineTo(px, yCenter - 8);
+                            ctx.lineTo(px, yCenter + 8);
+                            ctx.lineTo(px - 4, yCenter + 8);
+                        } else {
+                            ctx.arc(px - 4, yCenter, 8, 1.75 * Math.PI, 0.25 * Math.PI);
+                        }
+                        ctx.stroke();
+
+                        if (showNumbers) {
+                            ctx.fillStyle = '#436600';
+                            ctx.font = 'bold 9px Outfit, sans-serif';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(Number(r.end.toFixed(2)).toString(), px, yCenter - 18);
+                        }
+                    }
+                }
+            }
+
+            // DIBUJAR SEGÚN MODO DE INECUACIÓN
+            if (isAbsoluteGlobal && rangeBranch1Global.length > 0 && rangeBranch2Global.length > 0) {
+                // Modo absoluto: Dibujar tres rectas paralelas
+                const ySol = 45;
+                const yRama1 = 110;
+                const yRama2 = 165;
+
+                // Recta principal (Solución)
+                drawSingleNumberLine(ySol, ranges, "Solución", true);
+
+                // Título de operador didáctico en el medio
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 9px Outfit, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(operatorGlobal.includes("<") ? "Intersección (Rama 1 ∩ Rama 2)" : "Unión (Rama 1 ∪ Rama 2)", w / 2, 82);
+
+                // Rectas secundarias
+                drawSingleNumberLine(yRama1, rangeBranch1Global, "Rama 1", false);
+                drawSingleNumberLine(yRama2, rangeBranch2Global, "Rama 2", false);
+
+            } else {
+                // Inecuación lineal simple: Dibujar una sola línea central
+                const yCenter = h / 2;
+                drawSingleNumberLine(yCenter, ranges, "Solución", true);
+            }
+
+            // 6. Dibujar punto de prueba si está activo (en la recta de la solución superior)
+            if (testPointVal !== null) {
+                const px = getPixelX(testPointVal);
+                const targetY = isAbsoluteGlobal ? 45 : h / 2;
+                
+                if (px >= labelMargin && px <= w - 20) {
+                    ctx.strokeStyle = testPointResult ? '#16a34a' : '#dc2626';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(px, targetY - 20);
+                    ctx.lineTo(px, targetY + 20);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = testPointResult ? '#16a34a' : '#dc2626';
+                    ctx.beginPath();
+                    ctx.arc(px, targetY, 6, 0, 2 * Math.PI);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = 'bold 9px Outfit, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`x = ${testPointVal}`, px, targetY - 26);
+                }
+            }
+        }
+
+        // EVENTOS DEL MOUSE PARA INTERACCIÓN BIDIRECCIONAL (ARRASAR EXTREMOS)
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            const targetY = isAbsoluteGlobal ? 45 : canvas.height / 2;
+
+            if (Math.abs(py - targetY) > 20) return;
+
+            const mx = currentMinAxis + (px - 85) / currentScaleX;
+            const tolerance = 15 / currentScaleX; // aprox 15 píxeles
+
+            for (let i = 0; i < activeRangesGlobal.length; i++) {
+                const r = activeRangesGlobal[i];
+                if (isFinite(r.start) && Math.abs(mx - r.start) < tolerance) {
+                    isDraggingPoint = { rangeIndex: i, pointType: 'start', initialX: r.start };
+                    canvas.style.cursor = 'ew-resize';
+                    break;
+                }
+                if (isFinite(r.end) && Math.abs(mx - r.end) < tolerance) {
+                    isDraggingPoint = { rangeIndex: i, pointType: 'end', initialX: r.end };
+                    canvas.style.cursor = 'ew-resize';
+                    break;
+                }
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            const targetY = isAbsoluteGlobal ? 45 : canvas.height / 2;
+
+            const mx = currentMinAxis + (px - 85) / currentScaleX;
+
+            if (isDraggingPoint) {
+                const span = currentMaxAxis - currentMinAxis;
+                
+                let step = 0.1;
+                if (span > 5000) step = 100;
+                else if (span > 1000) step = 50;
+                else if (span > 200) step = 10;
+                else if (span > 50) step = 1;
+                else if (span > 5) step = 0.1;
+                else if (span > 0.5) step = 0.01;
+                else step = 0.001;
+
+                let roundedMx = Math.round(mx / step) * step;
+
+                // Calcular el nuevo valor de c
+                let newC = 0;
+                if (isAbsoluteGlobal) {
+                    newC = Math.abs(aGlobal * roundedMx + bGlobal);
+                } else {
+                    newC = aGlobal * roundedMx + bGlobal;
+                }
+
+                // Precision decimal
+                let precision = 1;
+                if (span < 5) precision = 2;
+                if (span < 0.5) precision = 3;
+                let finalC = Number(newC.toFixed(precision));
+
+                // Re-ensamblar inecuación
+                const linearPart = formatLinear(aGlobal, bGlobal);
+                if (isAbsoluteGlobal) {
+                    document.getElementById('ineq-input').value = `|${linearPart}| ${operatorGlobal} ${finalC}`;
+                } else {
+                    document.getElementById('ineq-input').value = `${linearPart} ${operatorGlobal} ${finalC}`;
+                }
+
+                // Resolver de inmediato (mantenemos el punto de prueba si estaba)
+                solveInequality(true);
+            } else {
+                let hover = false;
+                const tolerance = 15 / currentScaleX;
+                for (let r of activeRangesGlobal) {
+                    if (isFinite(r.start) && Math.abs(mx - r.start) < tolerance && Math.abs(py - targetY) < 20) {
+                        hover = true;
+                        break;
+                    }
+                    if (isFinite(r.end) && Math.abs(mx - r.end) < tolerance && Math.abs(py - targetY) < 20) {
+                        hover = true;
+                        break;
+                    }
+                }
+                canvas.style.cursor = hover ? 'ew-resize' : 'default';
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            isDraggingPoint = null;
+            canvas.style.cursor = 'default';
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            isDraggingPoint = null;
+            canvas.style.cursor = 'default';
+        });
+
+        // EVENTOS DE REDIMENSIÓN Y ARRANQUE
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            solveInequality();
+        });
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            loadPreset();
+        });
+    </script>
+</body>
+</html>
